@@ -1,0 +1,140 @@
+{
+  "name": "Kraken Spot Exchange MCP",
+  "description": "Pay-per-call MCP for Kraken's public REST API (server time, asset pairs, tickers, OHLC candles, order book \u2014 no API key for public endpoints). USDC on Base via x402.",
+  "url": "https://kraken-mcp.mtree.workers.dev",
+  "provider": {
+    "organization": "Money Tree",
+    "url": "https://money-tree.xyz"
+  },
+  "version": "0.1.0",
+  "documentationUrl": "https://kraken-mcp.mtree.workers.dev/agent-discovery",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": [
+      "x402"
+    ],
+    "credentials": "Pay-per-call via x402 USDC on Base \u2014 no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "server-time",
+      "name": "Server Time ($0.01)",
+      "description": "Kraken server time (unixtime + RFC1123). Useful for time-skew checks before signing private requests. /0/public/Time. $0.01.",
+      "tags": [
+        "crypto",
+        "exchange",
+        "kraken",
+        "spot",
+        "ticker",
+        "ohlc",
+        "order-book",
+        "no-key"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "asset-pairs",
+      "name": "Asset Pairs ($0.01)",
+      "description": "Tradeable asset pairs metadata (base/quote, lot decimals, fees, margin status, ordermin). /0/public/AssetPairs. $0.01.",
+      "tags": [
+        "crypto",
+        "exchange",
+        "kraken",
+        "spot",
+        "ticker",
+        "ohlc",
+        "order-book",
+        "no-key"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "ticker",
+      "name": "Ticker ($0.01)",
+      "description": "Real-time ticker (ask/bid/last/volume/vwap/trades/low/high/open) for one or more pairs. /0/public/Ticker. $0.01.",
+      "tags": [
+        "crypto",
+        "exchange",
+        "kraken",
+        "spot",
+        "ticker",
+        "ohlc",
+        "order-book",
+        "no-key"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "ohlc",
+      "name": "Ohlc ($0.02)",
+      "description": "OHLC candle series for a pair at a given interval (1,5,15,30,60,240,1440,10080,21600 min). /0/public/OHLC. $0.02.",
+      "tags": [
+        "crypto",
+        "exchange",
+        "kraken",
+        "spot",
+        "ticker",
+        "ohlc",
+        "order-book",
+        "no-key"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "order-book",
+      "name": "Order Book ($0.02)",
+      "description": "Top-of-book bids+asks snapshot for a pair (default 100 levels each side). /0/public/Depth. $0.02.",
+      "tags": [
+        "crypto",
+        "exchange",
+        "kraken",
+        "spot",
+        "ticker",
+        "ohlc",
+        "order-book",
+        "no-key"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}

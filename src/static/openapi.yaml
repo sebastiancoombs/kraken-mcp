@@ -1,0 +1,138 @@
+openapi: 3.1.0
+info:
+  title: Kraken Spot Exchange MCP
+  version: 0.1.0
+  description: |
+    Pay-per-call MCP for Kraken's public REST API (server time, asset pairs, tickers, OHLC candles, order book — no API key for public endpoints). USDC on Base via x402.
+  contact:
+    email: hello@money-tree.xyz
+servers:
+  - url: https://kraken-mcp.mtree.workers.dev
+x-pricing:
+  - path: /v1/server_time
+    method: POST
+    price: $0.01
+    amount: "0.01"
+    asset: USDC
+    network: base
+  - path: /v1/asset_pairs
+    method: POST
+    price: $0.01
+    amount: "0.01"
+    asset: USDC
+    network: base
+  - path: /v1/ticker
+    method: POST
+    price: $0.01
+    amount: "0.01"
+    asset: USDC
+    network: base
+  - path: /v1/ohlc
+    method: POST
+    price: $0.02
+    amount: "0.02"
+    asset: USDC
+    network: base
+  - path: /v1/order_book
+    method: POST
+    price: $0.02
+    amount: "0.02"
+    asset: USDC
+    network: base
+paths:
+  /v1/server_time:
+    post:
+      summary: Kraken server time (unixtime + RFC1123). Useful for time-skew checks before sign
+      operationId: server_time
+      x-x402-price-usd: 0.01
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                {}
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/asset_pairs:
+    post:
+      summary: Tradeable asset pairs metadata (base/quote, lot decimals, fees, margin status, o
+      operationId: asset_pairs
+      x-x402-price-usd: 0.01
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pair: { type: string, example: "XBTUSD,ETHUSD" }
+                info: { type: string, example: "info" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/ticker:
+    post:
+      summary: Real-time ticker (ask/bid/last/volume/vwap/trades/low/high/open) for one or more
+      operationId: ticker
+      x-x402-price-usd: 0.01
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pair: { type: string, example: "XBTUSD" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/ohlc:
+    post:
+      summary: OHLC candle series for a pair at a given interval (1,5,15,30,60,240,1440,10080,2
+      operationId: ohlc
+      x-x402-price-usd: 0.02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pair: { type: string, example: "XBTUSD" }
+                interval: { type: integer, example: 60 }
+                since: { type: integer, example: 0 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/order_book:
+    post:
+      summary: Top-of-book bids+asks snapshot for a pair (default 100 levels each side). /0/pub
+      operationId: order_book
+      x-x402-price-usd: 0.02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pair: { type: string, example: "XBTUSD" }
+                count: { type: integer, example: 100 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /healthz:
+    get:
+      summary: Liveness probe (unpaid)
+      operationId: healthz
+      responses:
+        '200': { description: Service is live }
+  /mcp:
+    post:
+      summary: MCP Streamable HTTP transport (JSON-RPC 2.0; unpaid catalog discovery)
+      operationId: mcpRpc
+      responses:
+        '200': { description: JSON-RPC response }

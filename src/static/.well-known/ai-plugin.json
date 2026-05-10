@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Kraken Spot Exchange MCP",
+  "name_for_model": "kraken_mcp",
+  "description_for_human": "Pay-per-call MCP for Kraken's public REST API (server time, asset pairs, tickers, OHLC candles, order book \u2014 no API key for public endpoints). USDC on Base via x402.",
+  "description_for_model": "Pay-per-call MCP for Kraken's public REST API (server time, asset pairs, tickers, OHLC candles, order book \u2014 no API key for public endpoints). USDC on Base via x402. All endpoints return 402 on first call; settle the x402 envelope (USDC on Base, payTo 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de) and retry with X-PAYMENT. Source-of-truth data, no fabrication, no signup.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://kraken-mcp.mtree.workers.dev/openapi.yaml"
+  },
+  "logo_url": "https://kraken-mcp.mtree.workers.dev/agent-discovery",
+  "contact_email": "hello@money-tree.xyz",
+  "legal_info_url": "https://money-tree.xyz/legal"
+}
